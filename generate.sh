@@ -30,8 +30,8 @@ fi
 
 if ! { npm ls ./markdeep-rasterizer-node-js; }; then
     # Add package markdeep-rasterizer to the local installation.
-    npm install ./markdeep-rasterizer-node-js;
-    npm install puppeteer;
+    npm install ./markdeep-rasterizer-node-js --install-links;
+    # npm install puppeteer cheerio;
 fi
 npm cache verify;
 

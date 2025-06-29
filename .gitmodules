@@ -1,0 +1,3 @@
+[submodule "markdeep-rasterizer-node-js"]
+	path = markdeep-rasterizer-node-js
+	url = https://github.com/romainguy/markdeep-rasterizer.git

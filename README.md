@@ -19,13 +19,15 @@ and commit these changes then push them to any upstream (remote) repository.
 To clone your project with this library within, you must initialise and update the submodule too.
 
 ```
-git submodule update --init;
+git submodule update --init --recursive;
 # git submodule update --remote; # Use this to fetch and merge new commits to this submodule library.
 ```
 
 ## Usage
 
 <!-- Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README. -->
+
+In your project, use `generate.sh` with file(s) ending in `.md`or `.md.html`, this should output static HTML in the `output` directory.
 
 ## Support, contributions or feedback
 

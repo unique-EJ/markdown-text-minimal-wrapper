@@ -27,7 +27,20 @@ git submodule update --init --recursive;
 
 <!-- Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README. -->
 
-In your project, use `generate.sh` with file(s) ending in `.md`or `.md.html`, this should output static HTML in the `output` directory.
+In your project, use `generate.sh `, with  
+one or more `<` file-name `>` ending in any of ( `.md` , `.md.html` ), this should output ⤵️  
+static HTML files in the `output` directory.
+
+At the present time, the Markdeep rasterizer does not work when tested,  
+so every Markdeep-wrapped Markdown page in HTML ( `.md.html` ) in the `output/.wrapped` directory  
+may be used after being output, without users then having a static version of the  
+output Markdeep Markdown HTML documents if they are without JavaScript  
+(but the HTML document should show with the Markdown text passed through as plain text).
+
+Example:
+
+`./.markdown-text-minimal-wrapper/generate.sh markdown-document.md`  
+ -> `./.markdown-text-minimal-wrapper/output/wrapped/markdown-document.md.html`
 
 ## Support, contributions or feedback
 
@@ -36,6 +49,8 @@ Open an issue please.
 ## Acknowledgments
 
 [Markdeep](https://casual-effects.com/markdeep) JavaScript.
+
+[Markdeep Rasterizer](https://github.com/romainguy/markdeep-rasterizer) Node.js® package.
 
 ## Open source license
 

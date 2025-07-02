@@ -13,7 +13,7 @@
 # ====================
 # From E. D. Jones.
 
-if test \! \( "$(var=$(builtin type npm); var=${var/\/npm/\\a}; printf '%b' "$var" | tr -C -d "\\a " | tr -s "\\a ")" == $' \a' \); then
+if test \! \( "$( var=$(builtin type npm); var=${var/\/npm/\\a}; printf '%b' "$var" | tr -C -d "\\a " | tr -s "\\a " )" == $' \a' \); then
     printf '%s' "\
 You should install Node.js® if you want to use this.
 Check https://nodejs.org/en/download to know how to do that.
@@ -28,23 +28,29 @@ if you want to use this. Check the README to know how to do that.
     return 1; exit 1;
 fi
 
-if ! { npm ls ./markdeep-rasterizer-node-js; }; then
+if ! { npm ls markdeep-rasterizer; }; then
     # Add package markdeep-rasterizer to the local installation.
-    npm install ./markdeep-rasterizer-node-js --install-links;
+    # "--yes" skips user prompts.
+    npm install ./markdeep-rasterizer-node-js --yes --no-save --install-links;
     # npm install puppeteer cheerio;
 fi
-npm cache verify;
+npm cache verify --yes;
+
+output_directory="$( dirname $0 || echo -n '.' )/output";
 
 declare -a files;
-for file in "$@"; do
+declare -i i=1;
+while (( i < ( $# + 1 ) )); do
+    file="${!i}";
+    let i+=1;
     if test \! -r "${file}"; then
         continue;
     fi
-    if (( "$( expr match $( basename ${file} ) '.\+\.md$' )" != 0 )); then
+    base_filename="$( basename \"${file}\" )";
+    if (( "$( expr match ${base_filename} '.\+\.md$' )" != 0 )); then
         # Open the file to read on file descriptor 6.
         exec 6<${file};
-        filename_escaped="$( basename ${file} )";
-        filename_escaped="${file//\</\&lt\;}";
+        filename_escaped="${base_filename//\</\&lt\;}";
         filename_escaped="${filename_escaped//\>/\&gt\;}";
         filename_escaped="${filename_escaped//\&/\&amp\;}";
         filename_escaped="${filename_escaped//\"/\&apos\;}";
@@ -63,13 +69,15 @@ $( cat <& 6; )
 <!-- Markdeep: --><style class=\"fallback\">body{visibility:hidden;white-space:pre;font-family:monospace}</style>" "\
 <script src=\"markdeep.min.js\" charset=\"utf-8\"></script><script>window.alreadyProcessedMarkdeep||(document.body.style.visibility=\"visible\")</script>
 \
-" >| ${file};
+" >| "${output_directory}/.wrapped/${base_filename}.html";
         exec 6<&-;
-        mv -T -n -v "${file}" "${file}.html";
-        files["${#files[*]}"]="${file}.html";
-    else
-        files["${#files[*]}"]="${file}";
-    fi;
+        printf '%s\n' "Converted '${base_filename}' to Markdeep-wrapped Markdown in HTML";
+        files["${#files[*]}"]="${output_directory}/.wrapped/${base_filename}.html";
+    elif (( "$( expr match ${base_filename} '.\+\.md\.html$' )" != 0 )); then
+        cp --link -v -t "${output_directory}/.wrapped/" "${file}" || \
+            cp -v -t "${output_directory}/.wrapped/" "${file}";
+        files["${#files[*]}"]="${output_directory}/.wrapped/${base_filename}";
+    fi
 done
 
-npm exec -- markdeep-rasterizer "${files[@]}" "$( dirname $0 || echo -n '.' )/output";
+npm exec -- markdeep-rasterizer "${files[@]}" "${output_directory}";

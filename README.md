@@ -54,7 +54,7 @@ Open an issue please.
 
 ## Open source license
 
-The Source Code Form (of this project work) is subject to the terms of the Mozilla Public License, version 2.0, or subsequent versions.  
+The Source Code Form (of this project work, not the Markdeep rasterizer module it uses) is subject to the terms of the Mozilla Public License, version 2.0, or subsequent versions.  
 The MPL-2.0 licensed Covered Software in the Source Code Form is "Incompatible With Secondary Licenses"  
 (to NOT distribute this Covered Software under the terms of such licenses of a Larger Work),  
 as defined by the Mozilla Public License, version 2.0.
